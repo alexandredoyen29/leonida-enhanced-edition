@@ -1456,6 +1456,7 @@ static void gy_tick(void) {
 static int music_present(void) {
     if (dir_has_music(RADIO_DIR)) return 1;
     for (int u = 0; u < 8; u++) { char p[32]; snprintf(p, sizeof p, "/mnt/usb%d/radio", u); if (dir_has_music(p)) return 1; }
+    if (dir_has_music("/mnt/ext0/radio")) return 1;
     return 0;
 }
 static uint32_t fnv32(const unsigned char *b, unsigned n) { uint32_t h = 2166136261u; for (unsigned i = 0; i < n; i++) { h ^= b[i]; h *= 16777619u; } return h; }
