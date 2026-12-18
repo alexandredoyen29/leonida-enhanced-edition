@@ -916,6 +916,10 @@ int main(void) {
     load_settings();
     scan(DIR_);
     for (int u = 0; u < 8; u++) { char p[32]; snprintf(p, sizeof p, "/mnt/usb%d/radio", u); scan(p); }
+
+    // Support of extended USB drive
+    scan("/mnt/ext0/radio");
+
     if (!g_nt) { notify("📻 no music found in %s or USB:/radio", DIR_); return 1; }
     qsort(g_tracks, g_nt, sizeof g_tracks[0], cmp);
     if (g_shuffle) {
