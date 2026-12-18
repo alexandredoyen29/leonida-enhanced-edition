@@ -36,11 +36,11 @@ jobs:
             cat src/leonida-ee.elf.sha256 src/embedded.txt
             echo '```'
           } > notes.md
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" src/leonida-ee.elf src/leonida-ee.elf.sha256 --clobber
+          if gh release view "${GITHUB_REF_NAME}_${GITHUB_SHA}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}_${GITHUB_SHA}" src/leonida-ee.elf src/leonida-ee.elf.sha256 --clobber
           else
-            gh release create "$GITHUB_REF_NAME" src/leonida-ee.elf src/leonida-ee.elf.sha256 \
-              --title "Leonida Enhanced Edition $GITHUB_REF_NAME" --notes-file notes.md
+            gh release create "${GITHUB_REF_NAME}_${GITHUB_SHA}" src/leonida-ee.elf src/leonida-ee.elf.sha256 \
+              --title "Leonida Enhanced Edition ${GITHUB_REF_NAME}_${GITHUB_SHA}" --notes-file notes.md
           fi
 
   # Payload Manager source files (payloads.json, icons.json), after the ELF is on the release. See payload-manager.yml
